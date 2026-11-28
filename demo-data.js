@@ -14,8 +14,8 @@ const investing = 'Инвестиционная деятельность';
 const financing = 'Финансовая деятельность';
 const account = 'Расчётный счёт № 1';
 const reserve = 'Расчётный счёт № 2';
-const services = 'Услуги';
-const products = 'Продажи';
+const renovation = 'Ремонт';
+const construction = 'Стройка';
 const general = 'Общие расходы';
 
 export const cashRows = [];
@@ -63,10 +63,10 @@ snapshot('2022-12-31', openingCash, 3210, 970, 1830, 1430, 920, 1630);
 for (const [i, item] of periods.entries()) {
   const month = item.end.slice(0, 7);
   const date = day => month + '-' + day;
-  cash(date('01'), Math.round(item.collections * 0.64), 'Приход', account, 'Покупатель 01', 'Оплата покупателей', products);
-  cash(date('12'), Math.round(item.collections * 0.36), 'Приход', reserve, 'Покупатель 02', 'Оплата покупателей', services);
-  cash(date('06'), -Math.round(item.payments * 0.73), 'Расход', account, 'Поставщик 01', 'Оплата поставщикам', products);
-  cash(date('16'), -Math.round(item.payments * 0.27), 'Расход', reserve, 'Поставщик 02', 'Оплата поставщикам', services);
+  cash(date('01'), Math.round(item.collections * 0.64), 'Приход', account, 'Покупатель 01', 'Оплата покупателей', construction);
+  cash(date('12'), Math.round(item.collections * 0.36), 'Приход', reserve, 'Покупатель 02', 'Оплата покупателей', renovation);
+  cash(date('06'), -Math.round(item.payments * 0.73), 'Расход', account, 'Поставщик 01', 'Оплата поставщикам', construction);
+  cash(date('16'), -Math.round(item.payments * 0.27), 'Расход', reserve, 'Поставщик 02', 'Оплата поставщикам', renovation);
   cash(date('21'), -640 - i * 31, 'Расход', account, 'Персонал', 'Оплата труда', general);
   cash(item.end, -345 - i * 27, 'Расход', account, 'Арендодатель 01', 'Аренда и обслуживание', general);
   if (i === 2 || i === 4) {
@@ -75,11 +75,13 @@ for (const [i, item] of periods.entries()) {
   if (i === 1) cash(date('20'), 640, 'Приход', account, 'Банк 01', 'Получение займа', general, financing);
   if (i > 1) cash(date('26'), -165, 'Расход', account, 'Банк 01', 'Погашение займа', general, financing);
 
-  profit(date('01'), Math.round(item.sales * 0.62), 1, 'Выручка от продаж', 'Выручка', products, 'Проект А');
-  profit(date('12'), Math.round(item.sales * 0.38), 1, 'Выручка от услуг', 'Выручка', services, 'Проект Б');
-  profit(date('07'), -Math.round(item.production * 0.72), 2, 'Себестоимость продаж', 'Себестоимость', products, 'Проект А');
-  profit(date('18'), -Math.round(item.production * 0.28), 2, 'Себестоимость услуг', 'Себестоимость', services, 'Проект Б');
-  profit(date('20'), -175 - i * 13, 3, 'Переменные затраты', 'Переменные расходы', products, 'Проект А');
+  const constructionProject = i < 3 ? 'Проект А' : 'Проект Б';
+  const renovationProject = i < 3 ? 'Проект В' : 'Проект Г';
+  profit(date('01'), Math.round(item.sales * 0.62), 1, 'Выручка от продаж', 'Выручка', construction, constructionProject);
+  profit(date('12'), Math.round(item.sales * 0.38), 1, 'Выручка от услуг', 'Выручка', renovation, renovationProject);
+  profit(date('07'), -Math.round(item.production * 0.72), 2, 'Себестоимость продаж', 'Себестоимость', construction, constructionProject);
+  profit(date('18'), -Math.round(item.production * 0.28), 2, 'Себестоимость услуг', 'Себестоимость', renovation, renovationProject);
+  profit(date('20'), -175 - i * 13, 3, 'Переменные затраты', 'Переменные расходы', construction, constructionProject);
   profit(date('22'), -235 - i * 21, 4, 'Продвижение', 'Коммерческие расходы');
   profit(date('25'), -630 - i * 36, 5, 'Офис и управление', 'Управленческие расходы');
   profit(date('27'), i === 3 ? 72 : -56 - i * 4, 6, 'Прочие операции', 'Прочие доходы и расходы');
