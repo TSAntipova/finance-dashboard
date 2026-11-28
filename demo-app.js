@@ -1,4 +1,4 @@
-import { createPageServer } from './api.js';
+import { createPageServer } from './demo-api.js';
 
 const pages = [
   { id: 'dashboard', label: 'Дашборд', title: 'Финансовый дашборд', icon: 'M3 3h7v7H3z M14 3h7v7h-7z M3 14h7v7H3z M14 14h7v7h-7z' },
@@ -62,11 +62,11 @@ async function render() {
   status.textContent = 'Загрузка раздела…';
   try {
     const [fragment, pageModule] = await Promise.all([
-      fetch('./pages/' + page.id + '.html', { signal }).then(response => {
+      fetch('./pages/' + page.id + '.html?v=demo', { signal }).then(response => {
         if (!response.ok) throw new Error('HTML раздела недоступен.');
         return response.text();
       }),
-      import('./pages/' + page.id + '.js')
+      import('./pages/' + page.id + '.js?v=demo')
     ]);
     if (signal.aborted) return;
     const template = document.createElement('template');
