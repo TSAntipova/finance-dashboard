@@ -54,10 +54,14 @@ body {
   padding: 11px;
   border: 1px solid transparent;
   border-radius: 10px;
+  background: transparent;
   color: var(--app-muted);
+  font-family: inherit;
   font-size: 14px;
   font-weight: 600;
-  text-decoration: none;
+  line-height: 1.4;
+  text-align: left;
+  cursor: pointer;
 }
 
 .app-nav-link:hover { color: var(--app-text); background: var(--app-panel); }
