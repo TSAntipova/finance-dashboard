@@ -25,10 +25,10 @@ function activePage() {
 }
 
 for (const page of pages) {
-  const link = document.createElement('a');
-  link.className = 'app-nav-link';
-  link.href = '?page=' + page.id;
-  link.dataset.page = page.id;
+  const button = document.createElement('button');
+  button.type = 'button';
+  button.className = 'app-nav-link';
+  button.dataset.page = page.id;
   const icon = document.createElementNS(svgNamespace, 'svg');
   icon.setAttribute('class', 'app-icon');
   icon.setAttribute('viewBox', '0 0 24 24');
@@ -41,15 +41,15 @@ for (const page of pages) {
   const path = document.createElementNS(svgNamespace, 'path');
   path.setAttribute('d', page.icon);
   icon.append(path);
-  link.append(icon, document.createTextNode(page.label));
-  link.addEventListener('click', event => {
-    if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey || event.button !== 0) return;
-    event.preventDefault();
+  button.append(icon, document.createTextNode(page.label));
+  button.addEventListener('click', () => {
     if (activePage().id === page.id) return;
-    history.pushState(null, '', link.href);
+    const url = new URL(location.href);
+    url.searchParams.set('page', page.id);
+    history.pushState(null, '', url);
     void render();
   });
-  nav.append(link);
+  nav.append(button);
 }
 
 function clearSession(message) {
@@ -66,9 +66,9 @@ async function render() {
   const page = activePage();
   document.title = page.title;
   heading.textContent = page.title;
-  for (const link of nav.querySelectorAll('a')) {
-    if (page.id === link.dataset.page) link.setAttribute('aria-current', 'page');
-    else link.removeAttribute('aria-current');
+  for (const button of nav.querySelectorAll('.app-nav-link')) {
+    if (page.id === button.dataset.page) button.setAttribute('aria-current', 'page');
+    else button.removeAttribute('aria-current');
   }
 
   content.replaceChildren();
@@ -81,7 +81,7 @@ async function render() {
     return;
   }
   if (!accessToken) {
-    status.textContent = 'Подключи Google-аккаунт, которому доступна финансовая таблица.';
+    status.textContent = 'Подключи Google один раз и переключай разделы в меню этой вкладки. После перезагрузки или открытия новой вкладки потребуется повторное подключение.';
     return;
   }
 
