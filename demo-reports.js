@@ -1,4 +1,4 @@
-import { cashRows, period, profitRows, snapshots } from './demo-data.js';
+import { cashRows, period, profitRows, snapshots } from './demo-data.js?v=2';
 
 const ok = data => ({ ok: true, data, error: null });
 const error = message => ({ ok: false, data: null, error: { message } });

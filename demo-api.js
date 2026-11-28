@@ -1,4 +1,4 @@
-import { demoReports } from './demo-reports.js';
+import { demoReports } from './demo-reports.js?v=2';
 
 export function createPageServer(signal) {
   function withHandlers(success, failure) {
