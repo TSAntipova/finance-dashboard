@@ -1,29 +1,10 @@
-export async function runScript({ deploymentId, accessToken, functionName, parameters, signal }) {
-  const endpoint = 'https://script.googleapis.com/v1/scripts/' + encodeURIComponent(deploymentId) + ':run';
-  const response = await fetch(endpoint, {
-    method: 'POST',
-    headers: {
-      Authorization: 'Bearer ' + accessToken,
-      'Content-Type': 'application/json'
-    },
-    body: JSON.stringify({ function: functionName, parameters }),
-    signal
-  });
-  const operation = await response.json().catch(() => ({}));
-  if (!response.ok || operation.error || !operation.response || !('result' in operation.response)) {
-    const message = operation.error?.details?.[0]?.errorMessage || operation.error?.message;
-    const error = new Error(message || 'Не удалось получить ответ Google Apps Script.');
-    error.authExpired = response.status === 401;
-    throw error;
-  }
-  return operation.response.result;
-}
+import { demoReports } from './demo-reports.js';
 
-export function createPageServer(invoke, signal) {
+export function createPageServer(signal) {
   function withHandlers(success, failure) {
     function run(functionName, parameters) {
       if (signal.aborted) return;
-      invoke(functionName, parameters).then(
+      Promise.resolve().then(() => demoReports[functionName](...parameters)).then(
         result => { if (!signal.aborted) success(result); },
         error => { if (!signal.aborted) failure(error); }
       );

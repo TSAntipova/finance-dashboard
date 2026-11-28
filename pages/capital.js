@@ -31,18 +31,18 @@ export function mount(server) {
   }
   function capitalFailed() {
     capitalGet('refresh').disabled = false;
-    capitalGet('status').textContent = 'Не удалось связаться с Apps Script. Повторите загрузку.';
+    capitalGet('status').textContent = 'Не удалось открыть демонстрационные данные. Повторите попытку.';
   }
   function capitalLoaded(result) {
     capitalGet('refresh').disabled = false;
     if (!result || !result.ok) {
       capitalData = [];
-      capitalGet('status').textContent = result && result.error ? result.error.message : 'Ответ сервера не получен.';
+      capitalGet('status').textContent = result && result.error ? result.error.message : 'Демонстрационные данные недоступны.';
       return;
     }
     capitalData = result.data.snapshots;
     if (!capitalData.length) {
-      capitalGet('status').textContent = 'В rangeequity нет отчётных срезов.';
+      capitalGet('status').textContent = 'В демонстрационном наборе нет отчётных срезов.';
       return;
     }
     if (!capitalGet('from').value) capitalGet('from').value = capitalData[0].date;

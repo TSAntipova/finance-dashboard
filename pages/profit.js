@@ -33,7 +33,7 @@ export function mount(server, signal) {
     server.withSuccessHandler(function profitLoaded(result) {
       if (token !== profitRequest) return;
       if (!result || !result.ok) {
-        profitGet('status').textContent = result && result.error ? result.error.message : 'Ответ сервера не получен.';
+        profitGet('status').textContent = result && result.error ? result.error.message : 'Демонстрационные данные недоступны.';
         return;
       }
       profitData = result.data;
@@ -42,7 +42,7 @@ export function mount(server, signal) {
       profitPopulate();
       profitRender();
     }).withFailureHandler(function profitFailed() {
-      if (token === profitRequest) profitGet('status').textContent = 'Не удалось связаться с Apps Script. Нажмите «Обновить отчёт».';
+      if (token === profitRequest) profitGet('status').textContent = 'Не удалось открыть демонстрационные данные. Повторите попытку.';
     }).profitLoadData(request);
   }
   function profitChangeDates(event) {

@@ -57,7 +57,7 @@ export function mount(server) {
     server.withSuccessHandler(cashLoaded).withFailureHandler(cashLoadFailed).cashLoadData();
   }
   function cashLoadFailed() {
-    cashLoadError('Не удалось связаться с Apps Script. Попробуйте обновить данные.');
+    cashLoadError('Не удалось открыть демонстрационные данные. Повторите попытку.');
   }
   function cashLoadError(message) {
     cashGet('reload').disabled = false;
@@ -68,7 +68,7 @@ export function mount(server) {
   function cashLoaded(result) {
     cashGet('reload').disabled = false;
     if (!result || !result.ok) {
-      cashLoadError(result && result.error ? result.error.message : 'Ответ сервера не получен.');
+      cashLoadError(result && result.error ? result.error.message : 'Демонстрационные данные недоступны.');
       return;
     }
     cashRows = result.data.rows.sort(function cashOrder(a,b) { return a.date.localeCompare(b.date) || a.row-b.row; });

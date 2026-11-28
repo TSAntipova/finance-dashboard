@@ -34,7 +34,7 @@ export function mount(server) {
       if (token !== dashboardRequest) return;
       dashboardGet('refresh').disabled = false;
       if (!result || !result.ok) {
-        dashboardGet('status').textContent = result && result.error ? result.error.message : 'Ответ сервера не получен.';
+        dashboardGet('status').textContent = result && result.error ? result.error.message : 'Демонстрационные данные недоступны.';
         return;
       }
       if (!dashboardGet('end').value) dashboardGet('end').value = result.data.requestedEnd;
@@ -42,7 +42,7 @@ export function mount(server) {
     }).withFailureHandler(function dashboardFailed() {
       if (token !== dashboardRequest) return;
       dashboardGet('refresh').disabled = false;
-      dashboardGet('status').textContent = 'Не удалось связаться с Apps Script. Повторите загрузку.';
+      dashboardGet('status').textContent = 'Не удалось открыть демонстрационные данные. Повторите попытку.';
     }).dashboardLoadData(endDate ? {endDate} : null);
   }
   function dashboardDates(item) {

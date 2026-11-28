@@ -1,5 +1,4 @@
-import { config } from './config.js';
-import { createPageServer, runScript } from './api.js';
+import { createPageServer } from './api.js';
 
 const pages = [
   { id: 'dashboard', label: 'Дашборд', title: 'Финансовый дашборд', icon: 'M3 3h7v7H3z M14 3h7v7h-7z M3 14h7v7H3z M14 14h7v7h-7z' },
@@ -12,12 +11,7 @@ const nav = document.querySelector('.app-nav');
 const heading = document.querySelector('.app-heading');
 const content = document.getElementById('content');
 const status = document.getElementById('status');
-const connect = document.getElementById('connect');
-const disconnect = document.getElementById('disconnect');
-const configured = Boolean(config.clientId && config.deploymentId && config.scopes.length);
-let accessToken = '';
 let view;
-let expiryTimer;
 
 function activePage() {
   const id = new URL(location.href).searchParams.get('page');
@@ -52,13 +46,6 @@ for (const page of pages) {
   nav.append(button);
 }
 
-function clearSession(message) {
-  clearTimeout(expiryTimer);
-  accessToken = '';
-  void render();
-  status.textContent = message;
-}
-
 async function render() {
   view?.abort();
   view = new AbortController();
@@ -72,19 +59,6 @@ async function render() {
   }
 
   content.replaceChildren();
-  disconnect.hidden = !accessToken;
-  connect.hidden = Boolean(accessToken);
-  connect.disabled = !configured;
-
-  if (!configured) {
-    status.textContent = 'Для загрузки данных администратор должен настроить подключение к Google Apps Script.';
-    return;
-  }
-  if (!accessToken) {
-    status.textContent = 'Подключи Google один раз и переключай разделы в меню этой вкладки. После перезагрузки или открытия новой вкладки потребуется повторное подключение.';
-    return;
-  }
-
   status.textContent = 'Загрузка раздела…';
   try {
     const [fragment, pageModule] = await Promise.all([
@@ -99,73 +73,11 @@ async function render() {
     template.innerHTML = fragment;
     content.replaceChildren(template.content);
     status.textContent = '';
-    const server = createPageServer(async (functionName, parameters) => {
-      try {
-        const result = await runScript({
-          deploymentId: config.deploymentId, accessToken, functionName, parameters, signal
-        });
-        if (!signal.aborted) status.textContent = '';
-        return result;
-      } catch (error) {
-        if (!signal.aborted) {
-          if (error.authExpired) {
-            clearSession('Подключение Google истекло. Подключись ещё раз.');
-          } else {
-            status.textContent = error.message;
-          }
-        }
-        throw error;
-      }
-    }, signal);
-    pageModule.mount(server, signal);
+    pageModule.mount(createPageServer(signal), signal);
   } catch {
     if (!signal.aborted) status.textContent = 'Не удалось открыть раздел. Попробуй обновить страницу.';
   }
 }
-
-connect.addEventListener('click', () => {
-  const oauth = globalThis.google?.accounts?.oauth2;
-  if (!oauth) {
-    status.textContent = 'Вход Google пока недоступен. Обнови страницу и повтори попытку.';
-    return;
-  }
-  connect.disabled = true;
-  const failed = () => {
-    connect.disabled = false;
-    status.textContent = 'Не удалось подключить Google. Проверь аккаунт и настройки доступа.';
-  };
-  try {
-    const client = oauth.initTokenClient({
-      client_id: config.clientId,
-      scope: config.scopes.join(' '),
-      include_granted_scopes: false,
-      error_callback: failed,
-      callback: response => {
-        const expiresIn = Number(response.expires_in);
-        if (response.error || !response.access_token || expiresIn <= 0 || !Number.isFinite(expiresIn)
-            || !oauth.hasGrantedAllScopes(response, ...config.scopes)) {
-          failed();
-          return;
-        }
-        accessToken = response.access_token;
-        clearTimeout(expiryTimer);
-        expiryTimer = setTimeout(() => {
-          clearSession('Подключение Google истекло. Подключись ещё раз.');
-        }, expiresIn * 1000);
-        void render();
-      }
-    });
-    client.requestAccessToken({ prompt: 'select_account' });
-  } catch {
-    failed();
-  }
-});
-
-disconnect.addEventListener('click', () => {
-  const tokenToRevoke = accessToken;
-  clearSession('Сеанс завершён. Подключи Google, чтобы снова открыть данные.');
-  if (tokenToRevoke) globalThis.google?.accounts?.oauth2?.revoke(tokenToRevoke);
-});
 
 window.addEventListener('popstate', () => { void render(); });
 void render();
