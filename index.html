@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Финансовый дашборд</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Manrope:wght@400;500;600;700;800&amp;display=swap">
+  <link rel="stylesheet" href="./app.css">
+  <script src="https://accounts.google.com/gsi/client" async></script>
+  <script type="module" src="./app.js"></script>
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="app-sidebar">
+      <div class="app-brand">
+        <div class="app-brand-mark" aria-hidden="true">
+          <svg class="app-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">
+            <path d="M3 20h18 M6 17v-5 M12 17V8 M18 17V4"/>
+          </svg>
+        </div>
+        <div class="app-brand-title">Управление финансовым состоянием компании</div>
+      </div>
+      <nav class="app-nav" aria-label="Разделы приложения"></nav>
+    </aside>
+    <div class="app-workspace">
+      <header class="app-topbar">
+        <h1 class="app-heading">Финансовый дашборд</h1>
+        <div class="app-actions">
+          <button id="disconnect" type="button" hidden>Выход</button>
+          <button id="connect" type="button" disabled>Подключить Google</button>
+        </div>
+      </header>
+      <div id="status" class="app-status" role="status">Загрузка приложения…</div>
+      <main class="app-content" id="content"></main>
+    </div>
+  </div>
+</body>
+</html>

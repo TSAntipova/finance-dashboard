@@ -1,0 +1,63 @@
+<style>
+  .capital-page { --capital-accent:#a92b45; --capital-muted:#535e70; --capital-line:#dce0e7;
+    color:#222b39; font:500 14px/1.5 Manrope,Inter,sans-serif; }
+  .capital-page [hidden] { display:none; }
+  .capital-page :is(h2,h3,p) { margin:0; }
+  .capital-panel,.capital-card { padding:16px; border:1px solid var(--capital-line); border-radius:12px; background:#fff; min-width:0; }
+  .capital-filters { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)) auto; align-items:end; gap:12px; }
+  .capital-field { display:grid; gap:5px; color:var(--capital-muted); min-width:0; }
+  .capital-control,.capital-button { box-sizing:border-box; width:100%; min-width:0; height:40px; padding:8px 12px;
+    border:1px solid #c9d0db; border-radius:8px; color:inherit; background:#fff; font:inherit;
+    transition:background .18s,border-color .18s,box-shadow .18s; }
+  .capital-button { color:#fff; cursor:pointer; background:var(--capital-accent);
+    border-color:var(--capital-accent); box-shadow:0 3px 14px #a92b4540; }
+  .capital-button:hover { background:#872238; }
+  .capital-button:disabled { opacity:.55; cursor:default; box-shadow:none; }
+  .capital-control:focus-visible,.capital-button:focus-visible,.capital-target:focus-visible {
+    outline:2px solid var(--capital-accent); outline-offset:2px; }
+  .capital-control:focus-visible { box-shadow:0 0 0 5px #a92b4522; }
+  .app-shell:has(.capital-page) .app-nav-link[aria-current="page"] { box-shadow:inset 3px 0 #ef5263,0 0 14px #a92b4530; }
+  .capital-page .capital-status,.capital-page .capital-date { margin:12px 0; }
+  .capital-status,.capital-note { color:var(--capital-muted); }
+  .capital-note { font-size:12px; }
+  .capital-cards,.capital-grid { display:grid; gap:12px; margin-bottom:12px; }
+  .capital-cards { grid-template-columns:repeat(3,minmax(0,1fr)); }
+  .capital-grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  .capital-card strong { display:block; font-size:clamp(18px,2vw,28px); overflow-wrap:anywhere; }
+  .capital-pie { width:140px; height:140px; border-radius:50%; margin:14px auto; }
+  .capital-legend { display:grid; gap:5px; margin-top:10px; }
+  .capital-legend-row { display:flex; justify-content:space-between; gap:10px; overflow-wrap:anywhere; }
+  .capital-legend-row strong { text-align:right; }
+  .capital-swatch { display:inline-block; width:10px; height:10px; margin-right:6px; border-radius:2px; }
+  .capital-scroll { overflow:auto; margin-top:8px; }
+  .capital-scroll svg { display:block; font:11px Inter,sans-serif; }
+  .capital-target { cursor:help; }
+  @media(max-width:768px) { .capital-grid { grid-template-columns:1fr; } }
+  @media(max-width:480px) {
+    .capital-filters,.capital-cards { grid-template-columns:1fr; }
+    .capital-panel,.capital-card { padding:12px; }
+  }
+  @media(prefers-reduced-motion:reduce) { .capital-control,.capital-button { transition:none; } }
+</style>
+
+<section class="capital-page" id="capital-page" aria-label="Анализ капитала">
+  <form class="capital-panel capital-filters" id="capital-filters">
+    <label class="capital-field">Дата с<input class="capital-control" id="capital-from" type="date"></label>
+    <label class="capital-field">Дата по<input class="capital-control" id="capital-to" type="date"></label>
+    <button class="capital-button" id="capital-refresh" type="submit">Обновить данные</button>
+  </form>
+  <p class="capital-status" id="capital-status" role="status" aria-live="polite"></p>
+  <div id="capital-results" hidden>
+    <h2 class="capital-date" id="capital-snapshot"></h2>
+    <div class="capital-cards" id="capital-cards"></div>
+    <div class="capital-grid">
+      <section class="capital-panel"><h3>Структура активов</h3><div id="capital-assets"></div></section>
+      <section class="capital-panel"><h3>Структура пассивов</h3><div id="capital-liabilities"></div></section>
+      <section class="capital-panel"><h3>Динамика дебиторской задолженности</h3><div id="capital-receivables"></div></section>
+      <section class="capital-panel"><h3>Динамика кредиторской задолженности</h3><div id="capital-payables"></div></section>
+      <section class="capital-panel"><h3>Заемный и собственный капитал</h3><div id="capital-funding"></div></section>
+      <section class="capital-panel"><h3>Коэффициент текущей ликвидности</h3><div id="capital-liquidity"></div></section>
+      <section class="capital-panel"><h3>Коэффициент финансовой независимости</h3><div id="capital-autonomy"></div></section>
+    </div>
+  </div>
+</section>

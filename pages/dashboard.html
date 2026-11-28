@@ -1,0 +1,61 @@
+<style>
+  .dashboard-page { --dashboard-accent:#a92b45; --dashboard-line:#dce0e7; --dashboard-muted:#535e70;
+    color:#222b39; font:500 14px/1.5 Manrope,Inter,sans-serif; }
+  .dashboard-page [hidden] { display:none; }
+  .dashboard-page :is(h2,h3,p) { margin:0; }
+  .dashboard-panel,.dashboard-card { padding:16px; min-width:0; background:#fff; border:1px solid var(--dashboard-line); border-radius:12px; }
+  .dashboard-filter { display:flex; align-items:end; flex-wrap:wrap; gap:12px; }
+  .dashboard-field { display:grid; gap:5px; color:var(--dashboard-muted); }
+  .dashboard-input,.dashboard-button { box-sizing:border-box; min-height:40px; padding:8px 12px; font:inherit;
+    border:1px solid #c9d0db; border-radius:8px; transition:background .18s,box-shadow .18s; }
+  .dashboard-input { color:inherit; background:#fff; }
+  .dashboard-button { color:#fff; background:var(--dashboard-accent); border-color:var(--dashboard-accent);
+    box-shadow:0 3px 14px #a92b453d; cursor:pointer; }
+  .dashboard-button:hover { background:#872238; }
+  .dashboard-button:disabled { opacity:.55; box-shadow:none; }
+  .dashboard-page :is(input,button,svg [tabindex]):focus-visible { outline:2px solid var(--dashboard-accent); outline-offset:2px; }
+  .dashboard-input:focus-visible { box-shadow:0 0 0 5px #a92b4522; }
+  .app-shell:has(.dashboard-page) .app-nav-link[aria-current="page"] { box-shadow:inset 3px 0 #ef5263,0 0 14px #a92b4530; }
+  .dashboard-page .dashboard-status { margin:10px 0; }
+  .dashboard-meta,.dashboard-warnings { margin:0 0 12px; }
+  .dashboard-warnings { color:#803d15; background:#fff6e9; border:1px solid #eed5b4; padding:10px 10px 10px 30px; border-radius:8px; }
+  .dashboard-cards,.dashboard-charts { display:grid; gap:12px; margin-bottom:12px; }
+  .dashboard-cards { grid-template-columns:repeat(auto-fit,minmax(min(100%,205px),1fr)); }
+  .dashboard-charts { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  .dashboard-card strong { display:block; font-size:clamp(18px,2vw,25px); overflow-wrap:anywhere; }
+  .dashboard-positive { color:#16734e; }
+  .dashboard-negative,.dashboard-error { color:#a12640; }
+  .dashboard-note,.dashboard-status,.dashboard-legend { color:var(--dashboard-muted); font-size:12px; }
+  .dashboard-legend { display:flex; gap:6px 12px; flex-wrap:wrap; margin:8px 0; }
+  .dashboard-swatch { display:inline-block; width:10px; height:10px; border-radius:2px; margin-right:5px; }
+  .dashboard-scroll { overflow:auto; margin-top:8px; }
+  .dashboard-scroll svg { display:block; font:11px Inter,sans-serif; }
+  .dashboard-detail { min-height:18px; margin-top:6px!important; }
+  @media(max-width:768px) { .dashboard-charts { grid-template-columns:1fr; } }
+  @media(max-width:480px) { .dashboard-field,.dashboard-input,.dashboard-button { width:100%; } .dashboard-panel,.dashboard-card { padding:12px; } }
+  @media(prefers-reduced-motion:reduce) { .dashboard-input,.dashboard-button { transition:none; } }
+</style>
+
+<section class="dashboard-page" id="dashboard-page" aria-label="Финансовая сводка">
+  <form class="dashboard-panel dashboard-filter" id="dashboard-filter">
+    <label class="dashboard-field">Дата по<input class="dashboard-input" id="dashboard-end" type="date"></label>
+    <button class="dashboard-button" id="dashboard-refresh" type="submit">Обновить дэшборд</button>
+  </form>
+  <p class="dashboard-status" id="dashboard-status" role="status" aria-live="polite"></p>
+  <div id="dashboard-results" hidden>
+    <div class="dashboard-panel dashboard-meta" id="dashboard-meta"></div>
+    <ul class="dashboard-warnings" id="dashboard-warnings" hidden></ul>
+    <div class="dashboard-cards" id="dashboard-cards"></div>
+    <div class="dashboard-charts">
+      <section class="dashboard-panel"><h3>Чистый денежный поток</h3><div id="dashboard-cash"></div></section>
+      <section class="dashboard-panel"><h3>Чистый денежный поток по направлениям</h3><div id="dashboard-cash-directions"></div></section>
+      <section class="dashboard-panel"><h3>Выручка и MR валовой прибыли</h3><div id="dashboard-revenue"></div></section>
+      <section class="dashboard-panel"><h3>Валовая прибыль по направлениям</h3><div id="dashboard-gross"></div></section>
+      <section class="dashboard-panel"><h3>Чистая прибыль и рентабельность по ЧП</h3><div id="dashboard-net"></div></section>
+      <section class="dashboard-panel"><h3>Динамика дебиторской задолженности</h3><div id="dashboard-receivables"></div></section>
+      <section class="dashboard-panel"><h3>Динамика кредиторской задолженности</h3><div id="dashboard-payables"></div></section>
+      <section class="dashboard-panel"><h3>Заёмный и собственный капитал</h3><div id="dashboard-funding"></div></section>
+      <section class="dashboard-panel"><h3>Коэффициент финансовой независимости</h3><div id="dashboard-autonomy"></div></section>
+    </div>
+  </div>
+</section>
